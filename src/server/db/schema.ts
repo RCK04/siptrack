@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm";
-import { date, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { date, index, integer, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 const timestamps = () => ({
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -21,7 +21,7 @@ export const waterGoals = pgTable("water_goals", {
   startsOn: date("starts_on").notNull(),
   endsOn: date("ends_on"),
   ...timestamps(),
-});
+}, table => [uniqueIndex("water_goals_user_start_idx").on(table.userId, table.startsOn)]);
 
 export const waterIntakes = pgTable("water_intakes", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -32,7 +32,7 @@ export const waterIntakes = pgTable("water_intakes", {
   consumedAt: timestamp("consumed_at", { withTimezone: true }).notNull(),
   note: text("note"),
   ...timestamps(),
-});
+}, table => [index("water_intakes_user_consumed_idx").on(table.userId, table.consumedAt)]);
 
 export const usersRelations = relations(users, ({ many }) => ({
   goals: many(waterGoals),

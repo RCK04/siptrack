@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "water_goals_user_start_idx" ON "water_goals" USING btree ("user_id","starts_on");--> statement-breakpoint
+CREATE INDEX "water_intakes_user_consumed_idx" ON "water_intakes" USING btree ("user_id","consumed_at");

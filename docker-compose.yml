@@ -35,7 +35,10 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOST: 0.0.0.0
+      APP_PORT: ${APP_PORT:-3000}
       BUN_PUBLIC_CLERK_PUBLISHABLE_KEY: ${BUN_PUBLIC_CLERK_PUBLISHABLE_KEY}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:-}
+      CLERK_AUTHORIZED_PARTIES: ${CLERK_AUTHORIZED_PARTIES:-}
       DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@database:5432/${POSTGRES_DB:-siptrack}
     ports:
       - "${APP_PORT:-3000}:3000"

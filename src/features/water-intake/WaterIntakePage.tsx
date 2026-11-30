@@ -1,17 +1,30 @@
-import { UserButton, Show } from "@clerk/react";
+import { UserButton, useSession } from "@clerk/react";
 import { Navigate } from "@tanstack/react-router";
-import { WaterIntakeDashboard } from "./components/WaterIntakeDashboard";
+
+import {
+  WaterIntakeDashboard,
+  WaterIntakeLoading,
+} from "./components/WaterIntakeDashboard";
 
 export const WaterIntakePage = () => {
-  return (
-    <>
-      <Show when="signed-out">
-        <Navigate to="/sign-in/$" params={{ _splat: "" }} search={{ redirect_url: "/app" }} />
-      </Show>
+  const { isLoaded, session } = useSession();
 
-      <Show when="signed-in">
-        <WaterIntakeDashboard account={<UserButton />} />
-      </Show>
-    </>
+  if (!isLoaded) return <WaterIntakeLoading />;
+  if (!session)
+    return (
+      <Navigate
+        to="/sign-in/$"
+        params={{ _splat: "" }}
+        search={{ redirect_url: "/app" }}
+      />
+    );
+
+  return (
+    <WaterIntakeDashboard
+      key={session.id}
+      sessionId={session.id}
+      getToken={() => session.getToken()}
+      account={<UserButton />}
+    />
   );
 };
