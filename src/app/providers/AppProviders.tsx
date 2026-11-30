@@ -1,9 +1,10 @@
+import type { PropsWithChildren } from "react";
 import { ClerkProvider } from "@clerk/react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import type { PropsWithChildren } from "react";
-import { queryClient } from "./queryClient";
+
 import { router } from "@/app/router";
 import { createClerkRouterAdapter } from "@/app/router/clerk-navigation";
+import { queryClient } from "./queryClient";
 
 const PUBLISHABLE_KEY =
   process.env.BUN_PUBLIC_CLERK_PUBLISHABLE_KEY ?? import.meta.env.BUN_PUBLIC_CLERK_PUBLISHABLE_KEY;

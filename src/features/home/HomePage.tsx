@@ -1,113 +1,18 @@
 import { useAuth, UserButton } from "@clerk/react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  Droplet,
-  RotateCcw,
-  Waves,
-} from "lucide-react";
-import { useState } from "react";
+import { ArrowDown, ArrowUpRight, Waves } from "lucide-react";
+
+import scene from "./assets/hydration-scene.webp";
+import { DailyPreview } from "./components/DailyPreview";
+import { StartTrackingButton } from "./components/StartTrackingButton";
+import { useHomeMotion } from "./hooks/useHomeMotion";
 
 import wordmark from "@/shared/assets/brand/siptrack-wordmark-color.svg";
 import { Footer } from "@/shared/components/layouts/Footer";
 import Header from "@/shared/components/layouts/Header";
 import { SkipLink } from "@/shared/components/layouts/SkipLink";
-import { Button } from "@/shared/components/ui/button";
-import { Progress } from "@/shared/components/ui/progress";
-import scene from "./assets/hydration-scene.webp";
-import { useHomeMotion } from "./hooks/useHomeMotion";
-import "./home.css";
 
-const StartTrackingButton = ({ className = "" }: { className?: string }) => {
-  const { isSignedIn } = useAuth();
-  const content = (
-    <>
-      {isSignedIn ? "Open dashboard" : "Start tracking"}
-      <span className="home-button-icon">
-        <ArrowUpRight aria-hidden="true" />
-      </span>
-    </>
-  );
-
-  return (
-    <Button asChild className={`home-start-button ${className}`}>
-      {isSignedIn ? (
-        <Link to="/app">{content}</Link>
-      ) : (
-        <Link to="/sign-up/$" params={{ _splat: "" }}>
-          {content}
-        </Link>
-      )}
-    </Button>
-  );
-};
-
-const DailyPreview = () => {
-  const [amount, setAmount] = useState(0);
-  const goal = 2000;
-  const percentage = Math.round((amount / goal) * 100);
-
-  return (
-    <div className="home-preview">
-      <div className="home-preview-header">
-        <span className="home-label">Example day</span>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label="Reset the example day"
-          title="Reset preview"
-          onClick={() => setAmount(0)}
-        >
-          <RotateCcw aria-hidden="true" />
-        </Button>
-      </div>
-      <div className="home-preview-value" aria-live="polite" aria-atomic="true">
-        <span>
-          {(amount / 1000).toFixed(2)}
-          <small> L</small>
-        </span>
-        <span className="home-preview-goal">of 2.00 L</span>
-      </div>
-      <Progress
-        value={amount}
-        max={goal}
-        aria-label="Example daily hydration progress"
-        className="home-preview-progress"
-      />
-      <div className="home-preview-status">
-        <span>
-          {amount === goal ? (
-            <>
-              <Check size={14} aria-hidden="true" /> Goal reached
-            </>
-          ) : (
-            "Every sip adds up"
-          )}
-        </span>
-        <span>{percentage}%</span>
-      </div>
-      <div className="home-preview-buttons">
-        {[250, 500].map((volume) => (
-          <Button
-            key={volume}
-            variant="outline"
-            disabled={amount === goal}
-            onClick={() =>
-              setAmount((current) => Math.min(current + volume, goal))
-            }
-          >
-            <Droplet aria-hidden="true" /> + {volume} ml
-          </Button>
-        ))}
-      </div>
-      <p className="home-preview-note">
-        Just a preview. Track your own day in the app.
-      </p>
-    </div>
-  );
-};
+import "./styles/home.css";
 
 const HomePage = () => {
   const { isSignedIn } = useAuth();

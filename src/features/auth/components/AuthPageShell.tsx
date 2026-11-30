@@ -1,9 +1,10 @@
-import { PageShell } from "@/shared/components/layouts/PageShell";
-import { Footer } from "@/shared/components/layouts/Footer";
-import Header from "@/shared/components/layouts/Header";
+import type { PropsWithChildren } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Waves } from "lucide-react";
-import type { PropsWithChildren } from "react";
+
+import { Footer } from "@/shared/components/layouts/Footer";
+import Header from "@/shared/components/layouts/Header";
+import { PageShell } from "@/shared/components/layouts/PageShell";
 import { cn } from "@/shared/lib/utils";
 
 type AuthPageShellProps = PropsWithChildren<{

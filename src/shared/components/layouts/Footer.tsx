@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@/shared/lib/utils";
 import { SiteBrand } from "./SiteBrand";
+
+import { cn } from "@/shared/lib/utils";
 
 type FooterProps = ComponentProps<"footer"> & {
   variant?: "bordered" | "plain";

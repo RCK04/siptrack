@@ -1,4 +1,5 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent, Outlet } from "@tanstack/react-router";
+
 import HomePage from "@/features/home/HomePage";
 
 const rootRoute = createRootRoute({
@@ -14,13 +15,13 @@ const indexRoute = createRoute({
 const signInRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sign-in/$",
-  component: lazyRouteComponent(() => import("@/features/auth/login/SignInPage"), "SignInPage"),
+  component: lazyRouteComponent(() => import("@/features/auth/SignInPage"), "SignInPage"),
 });
 
 const signUpRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sign-up/$",
-  component: lazyRouteComponent(() => import("@/features/auth/register/SignUpPage"), "SignUpPage"),
+  component: lazyRouteComponent(() => import("@/features/auth/SignUpPage"), "SignUpPage"),
 });
 
 const appRoute = createRoute({

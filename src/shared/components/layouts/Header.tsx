@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@/shared/lib/utils";
 import { SiteBrand } from "./SiteBrand";
+
+import { cn } from "@/shared/lib/utils";
 
 type HeaderProps = ComponentProps<"header"> & {
   variant?: "floating" | "plain";

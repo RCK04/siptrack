@@ -1,6 +1,7 @@
 import { SignUp } from "@clerk/react";
-import { AuthPageShell } from "../components/layouts/AuthPageShell";
-import { authAppearance } from "../auth-appearance";
+
+import { AuthPageShell } from "./components/AuthPageShell";
+import { authAppearance } from "./config/appearance";
 
 export const SignUpPage = () => {
   return (
