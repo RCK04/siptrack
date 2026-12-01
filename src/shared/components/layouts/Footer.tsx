@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "@/shared/lib/utils";
 import { SiteBrand } from "./SiteBrand";
+
+import { cn } from "@/shared/lib/utils";
 
 type FooterProps = ComponentProps<"footer"> & {
   variant?: "bordered" | "plain";
@@ -27,7 +28,7 @@ export const Footer = ({
     )}
     {...props}
   >
-    {showBrand && <SiteBrand className={cn("text-xl", brandClassName)} />}
+    {showBrand && <SiteBrand className={cn("h-8 w-[110px] md:h-8 md:w-[110px]", brandClassName)} />}
     {message && <span>{message}</span>}
     {children}
   </footer>

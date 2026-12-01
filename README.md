@@ -6,6 +6,7 @@ SipTrack is a hydration tracking app built to help users monitor daily water int
 
 - Runtime: Bun
 - Frontend: React, TanStack Router, TanStack Query
+- HTTP client: Axios
 - UI: shadcn/ui, Tailwind CSS, Lucide React, Recharts
 - Backend: Hono
 - Database: PostgreSQL
@@ -18,8 +19,8 @@ SipTrack is a hydration tracking app built to help users monitor daily water int
 ## Requirements
 
 - Bun 1.3.5 or newer
-- PostgreSQL (local or through Docker Compose)
-- Clerk publishable key
+- PostgreSQL (local, through Docker Compose)
+- Clerk publishable and secret keys from the same instance
 - Docker with Compose, when using the container-based setup
 
 ## Environment variables
@@ -34,6 +35,7 @@ Required variables:
 
 ```env
 BUN_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
 DATABASE_URL=postgres://postgres:postgres@localhost:5432/siptrack
 POSTGRES_DB=siptrack
 POSTGRES_USER=postgres
@@ -41,11 +43,6 @@ POSTGRES_PASSWORD=postgres
 POSTGRES_PORT=5432
 APP_PORT=3000
 ```
-
-Set `BUN_PUBLIC_CLERK_PUBLISHABLE_KEY` to your Clerk instance's publishable key.
-For Bun running on the host, `DATABASE_URL` must match the database name,
-credentials, and host port configured above. Docker Compose sets the app
-container's database URL automatically using the `database` service hostname.
 
 ## Installation
 
@@ -63,9 +60,6 @@ docker compose up -d database
 bun run db:migrate
 bun run dev
 ```
-
-If PostgreSQL is already running outside Docker, skip the first command and set
-`DATABASE_URL` to that instance instead.
 
 The app runs at `http://localhost:3000` with hot reload. Frontend changes update
 through HMR, and server changes are handled by `bun --hot`. Stop it with `Ctrl+C`.
@@ -171,9 +165,10 @@ docker compose down
 ```txt
 src/
   app/                  React app shell, providers, and routing
-  features/             Feature-first UI modules
+  features/             Feature-first UI modules (page entry points at the root)
   server/               Hono API, routes, environment, and database access
     db/                 Drizzle schema and PostgreSQL client
+    middleware/         Request authentication
     routes/             API route modules
   shared/               Shared UI components, layouts, assets, and utilities
 scripts/                Database seed/reset scripts

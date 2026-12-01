@@ -1,5 +1,6 @@
-import type { SignIn } from "@clerk/react";
 import type { ComponentProps } from "react";
+import type { SignIn } from "@clerk/react";
+
 import { palette } from "@/shared/theme/palette";
 
 export const authAppearance = {

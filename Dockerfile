@@ -30,11 +30,13 @@ ENV NODE_ENV=production \
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./package.json
 COPY --from=build /app/bunfig.toml ./bunfig.toml
+COPY --from=build /app/tsconfig.json ./tsconfig.json
 COPY --from=build /app/src ./src
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/scripts/migrate.script.ts ./scripts/migrate.script.ts
 
 USER bun
+RUN bun -e 'await import("./src/server/app.ts")'
 EXPOSE 3000
 
 CMD ["bun", "run", "start"]
